@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>PDF Booklet Maker</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="/static/icon.png" />
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <img src="/static/icon.png" alt="App icon" class="logo" width="40" height="40" />
+            <h1>PDF Booklet Maker</h1>
+        </div>
+    </header>
+    <main>
+        <form id="imposeForm">
+            <div id="dropzone" class="dropzone">
+                <input type="file" id="fileInput" accept="application/pdf" hidden />
+                <p><strong>Drag & drop</strong> your PDF here<br />or click to select.</p>
+                <p id="fileName" class="muted"></p>
+            </div>
+            <div class="controls">
+                <label>printing Scheme
+                    <select name="scheme" id="scheme">
+                        <option value="2">2 (Simple duplex)</option>
+                        <option value="4">4 (Booklet)</option>
+                        <option value="8">8 (Nested double fold)</option>
+                    </select>
+                </label>
+                <label>PDF included Bleed (pt)
+                    <input type="number" id="bleed" name="bleed" value="0" min="0" step="0.5" />
+                </label>
+                <label>Padding to add (pt)
+                    <input type="number" id="padding" name="padding" value="0" min="0" step="1" />
+                </label>
+                <label class="field-inline">
+                    <span class="checkbox-wrap">
+                        <input type="checkbox" id="cutmarks" name="cutmarks" />
+                        <span class="checkbox-box">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </span>
+                        Add cut marks
+                    </span>
+                </label>
+            </div>
+            <button id="submitBtn" type="submit" disabled>Create imposed PDF</button>
+        </form>
+
+        <div id="status" class="status hidden">
+            <div class="spinner"></div>
+            <p id="statusText">Waiting...</p>
+        </div>
+    </main>
+    <footer>
+        <small>Generated file deleted 10s after creation on server.</small>
+    </footer>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
